@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUTUREAI - Explore Tomorrow</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #050816;
+  color: #f4f7ff;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid #26345a;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #65edff;
+}
+
+nav a {
+  color: #b8c5df;
+  text-decoration: none;
+  margin-left: 22px;
+}
+
+nav a:hover {
+  color: #65edff;
+}
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.hero-content {
+  max-width: 580px;
+}
+
+.tag {
+  color: #65edff;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(45px, 7vw, 75px);
+  line-height: 1.1;
+  margin: 22px 0;
+}
+
+.gradient {
+  background: linear-gradient(90deg,
+    #65edff, #a68bff, #ed9cff);
+  color: transparent;
+  background-clip: text;
+}
+
+p {
+  color: #a7b4d1;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: linear-gradient(90deg,
+    #65edff, #a68bff);
+  color: #06101f;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: .85;
+}
+
+.planet {
+  width: 270px;
+  height: 270px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffffff, #65edff 10%,
+    #5278db 35%, #392b86 65%,
+    #050816 80%
+  );
+  box-shadow:
+    0 0 60px #42cfff88,
+    0 0 120px #7358ff55;
+  animation: float 5s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-20px) rotateY(15deg);
+  }
+}
+
+section {
+  padding: 85px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title h2 {
+  font-size: 35px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(
+    145deg, #14203c, #0a1125
+  );
+  border: 1px solid #26345a;
+  border-radius: 18px;
+  padding: 25px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #65edff;
+}
+
+.icon {
+  font-size: 35px;
+}
+
+.card h3 {
+  margin: 15px 0;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.panel {
+  background: #101a35;
+  border: 1px solid #26345a;
+  padding: 25px;
+  border-radius: 18px;
+}
+
+.bar {
+  background: #263452;
+  height: 8px;
+  border-radius: 10px;
+  margin: 10px 0 20px;
+}
+
+.bar span {
+  display: block;
+  background: linear-gradient(
+    90deg, #65edff, #a68bff
+  );
+  height: 100%;
+  border-radius: 10px;
+}
+
+.chatbox {
+  max-width: 700px;
+  margin: auto;
+  padding: 22px;
+  background: #101a35;
+  border: 1px solid #26345a;
+  border-radius: 18px;
+}
+
+.chatlog {
+  height: 220px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+}
+
+.message {
+  background: #1b3152;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 8px 0;
+  color: white;
+}
+
+.user {
+  background: #24516b;
+  text-align: right;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: #050816;
+  border: 1px solid #34466b;
+  border-radius: 9px;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid #26345a;
+  color: #8998b7;
+}
+
+@media(max-width: 750px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 13px;
+  }
+
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    padding: 70px 0;
+    text-align: center;
+  }
+
+  .planet {
+    width: 200px;
+    height: 200px;
+  }
+
+  .grid,
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+<nav>
+  <div class="logo">FUTURE<span>AI</span></div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#technology">Technology</a>
+    <a href="#assistant">AI Chat</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="container hero" id="home">
+
+<div class="hero-content">
+  <div class="tag">✦ THE FUTURE IS IN MOTION</div>
+
+  <h1>
+    Think Beyond
+    <span class="gradient">Tomorrow.</span>
+  </h1>
+
+  <p>
+    Welcome to a world where Artificial
+    Intelligence, Robotics and Human
+    Imagination come together.
+    Explore the future of technology.
+  </p>
+
+  <a href="#discover" class="btn">
+    Explore Future ↗
+  </a>
+</div>
+
+<div class="planet"></div>
+
+</section>
+
+<section id="discover">
+<div class="container">
+
+<div class="section-title">
+  <h2>Discover The Future</h2>
+  <p>Technology that transforms our world.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+  <div class="icon">🧠</div>
+  <h3>Artificial Intelligence</h3>
+  <p>Smart systems that learn, understand
+  information and support human decisions.</p>
+</div>
+
+<div class="card">
+  <div class="icon">🤖</div>
+  <h3>Robotics</h3>
+  <p>Intelligent machines helping people
+  perform complex and repetitive tasks.</p>
+</div>
+
+<div class="card">
+  <div class="icon">🌐</div>
+  <h3>Smart World</h3>
+  <p>Connected devices creating a smarter
+  and more efficient environment.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="technology">
+<div class="container">
+
+<div class="section-title">
+  <h2>Future Technologies</h2>
+  <p>Explore tomorrow's innovations.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+  <div class="icon">🚀</div>
+  <h3>Space Technology</h3>
+  <p>Discover new possibilities in space
+  exploration and advanced research.</p>
+</div>
+
+<div class="card">
+  <div class="icon">🥽</div>
+  <h3>Virtual Reality</h3>
+  <p>Experience immersive digital worlds
+  through advanced technology.</p>
+</div>
+
+<div class="card">
+  <div class="icon">🧬</div>
+  <h3>Future Healthcare</h3>
+  <p>AI-supported research and medical
+  innovation for better healthcare.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="container split">
+
+<div>
+  <h2>Human + AI</h2>
+  <p>
+    The future is not only about machines.
+    It is about humans and intelligent
+    technology working together.
+  </p>
+  <p>
+    Learn new skills. Think creatively.
+    Build a better tomorrow.
+  </p>
+</div>
+
+<div class="panel">
+  <h3>Future AI Principles</h3>
+  <p>Human Oversight</p>
+  <div class="bar">
+    <span style="width:90%"></span>
+  </div>
+
+  <p>Privacy & Security</p>
+  <div class="bar">
+    <span style="width:85%"></span>
+  </div>
+
+  <p>Continuous Learning</p>
+  <div class="bar">
+    <span style="width:95%"></span>
+  </div>
+</div>
+
+</div>
+</section>
+
+<section id="assistant">
+<div class="container">
+
+<div class="section-title">
+  <h2>Meet FutureAI Assistant</h2>
+  <p>Ask questions about AI and technology.</p>
+</div>
+
+<div class="chatbox">
+
+<div class="chatlog" id="chatlog">
+  <div class="message">
+    Hello! 👋 Welcome to FutureAI.
+    Ask me about Artificial Intelligence!
+  </div>
+</div>
+
+<div class="chat-input">
+  <input id="question"
+    placeholder="Ask something about AI...">
+  <button class="btn" onclick="sendMessage()">
+    Send
+  </button>
+</div>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="container section-title">
+  <h2 class="gradient">
+    Your Future Starts Now.
+  </h2>
+  <p>
+    Stay curious. Keep learning.
+    Build something extraordinary.
+  </p>
+  <a href="#home" class="btn">Back to Top ↑</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 FUTUREAI | Explore Tomorrow 🚀
+</footer>
+
+<script>
+function sendMessage() {
+
+  const input =
+    document.getElementById("question");
+
+  const log =
+    document.getElementById("chatlog");
+
+  const question =
+    input.value.trim();
+
+  if (!question) return;
+
+  addMessage(question, "user");
+
+  let answer =
+    "Interesting question! AI is changing many industries. Keep learning and exploring new technology.";
+
+  const q = question.toLowerCase();
+
+  if (q.includes("what is ai")) {
+    answer =
+      "AI means Artificial Intelligence. It enables computers to perform tasks such as understanding language, recognising patterns and generating content.";
+  }
+  else if (q.includes("future") ||
+           q.includes("tomorrow")) {
+    answer =
+      "The future may bring smarter cities, advanced robotics, AI assistants and new ways of learning and working.";
+  }
+  else if (q.includes("skill") ||
+           q.includes("career")) {
+    answer =
+      "Learn AI tools, programming, data analysis, communication and critical thinking. Build practical projects.";
+  }
+  else if (q.includes("robot")) {
+    answer =
+      "Robotics combines machines, sensors and software to help people perform useful tasks.";
+  }
+
+  addMessage(answer, "bot");
+
+  input.value = "";
+}
+
+function addMessage(text, type) {
+
+  const log =
+    document.getElementById("chatlog");
+
+  const div =
+    document.createElement("div");
+
+  div.className =
+    "message " + (type === "user" ? "user" : "");
+
+  div.textContent = text;
+
+  log.appendChild(div);
+
+  log.scrollTop = log.scrollHeight;
+}
+</script>
+
+</body>
+</html>
